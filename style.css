@@ -1,0 +1,589 @@
+@import url('https://fonts.cdnfonts.com/css/saiyan-sans');
+
+/* CONFIGURACOES GERAIS */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0e6d3;
+    background-image: url('https://www.transparenttextures.com/patterns/clean-gray-paper.png');
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* CABECALHO */
+header {
+    background: #ffffff;
+    color: #e63900;
+    padding: 40px 20px 20px 20px;
+    text-align: center;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.2);
+    position: relative;
+    border-bottom: 5px solid #ff7e00;
+}
+
+.logo {
+    max-width: 500px;
+    width: 90%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 4em;
+    font-family: 'Saiyan Sans', sans-serif;
+    letter-spacing: 4px;
+    text-shadow:
+        -3px -3px 0 #fff,
+         3px -3px 0 #fff,
+        -3px  3px 0 #fff,
+         3px  3px 0 #fff,
+         0px  0px  12px rgba(255,126,0,0.5);
+    color: #e63900;
+}
+
+/* BARRA DE NIVEL DE PODER - DUAS LINHAS */
+.barra-niveis {
+    background-color: #0a0a1a;
+    background-image: 
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 8px,
+            rgba(255, 200, 0, 0.04) 8px,
+            rgba(255, 200, 0, 0.04) 10px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 8px,
+            rgba(0, 150, 255, 0.04) 8px,
+            rgba(0, 150, 255, 0.04) 10px
+        ),
+        linear-gradient(180deg, #ff7e00, #e63900, #cc3300, #e63900, #ff7e00);
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    color: #ffffff;
+    padding: 16px 20px;
+    text-align: center;
+    font-family: 'Saiyan Sans', sans-serif;
+    font-size: 1.6em;
+    letter-spacing: 2px;
+    border-bottom: 4px solid #000000;
+    text-shadow:
+        -2px -2px 0 #000000,
+         2px -2px 0 #000000,
+        -2px  2px 0 #000000,
+         2px  2px 0 #000000,
+         0px  0px  8px rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 20px;
+    position: relative;
+}
+
+.barra-niveis::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(ellipse at 20% 50%, rgba(255,255,100,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(100,150,255,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 30%, rgba(255,200,50,0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.barra-niveis span {
+    position: relative;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.barra-niveis .separador {
+    opacity: 0.6;
+    font-weight: bold;
+}
+
+/* BOTAO COMPARAR NO TOPO */
+.btn-comparar-topo {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    background: linear-gradient(135deg, #ff7e00, #e63900);
+    color: #ffffff;
+    border: 4px solid #000000;
+    padding: 20px 36px;
+    border-radius: 35px;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: 'Saiyan Sans', sans-serif;
+    letter-spacing: 2px;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+    white-space: nowrap;
+}
+
+.btn-comparar-topo:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 24px rgba(230, 57, 0, 0.8);
+}
+
+/* INDICADOR DE SCROLL */
+.scroll-indicator {
+    text-align: center;
+    padding: 30px;
+    color: #e63900;
+    font-weight: bold;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    transition: opacity 0.5s ease;
+}
+
+.scroll-indicator span {
+    display: block;
+    font-family: 'Saiyan Sans', sans-serif;
+    letter-spacing: 3px;
+    font-size: 3.2em;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+.seta {
+    font-size: 5em;
+    margin-top: 10px;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+}
+
+/* CORPO */
+main {
+    flex: 1;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* CONTAINER DOS CARDS - 4 COLUNAS */
+#cards-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    background-color: #d6eaf8;
+    border-radius: 16px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    overflow: hidden;
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #aed6f1;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(139, 0, 0, 0.5);
+    border-color: #e63900;
+    background-color: #1a0a0a;
+    background-image: url('https://www.transparenttextures.com/patterns/black-scales.png');
+    color: white;
+}
+
+.card:hover .card-info h2 {
+    color: #ff4500;
+    text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000,
+         0px  0px  20px #ff6600,
+         0px  0px  40px #ff3300;
+}
+
+.card:hover .card-info p {
+    color: #ffcc80;
+}
+
+.card:hover .card-info .ki-value {
+    color: #ffdd57;
+}
+
+.card:hover .card-info .info-label {
+    color: #ffaa00;
+}
+
+.card:hover .card-info .papel {
+    color: #ff8800;
+}
+
+/* IMAGEM DO CARD */
+.card-imagem-container {
+    width: 100%;
+    height: 450px;
+    position: relative;
+    overflow: hidden;
+    background-color: #f5f0e8;
+    border-bottom: 5px solid #ff7e00;
+}
+
+.card:hover .card-imagem-container {
+    background-color: #0d0000;
+    border-bottom-color: #ff0000;
+}
+
+.card-imagem-normal {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 15px;
+    box-sizing: border-box;
+    transition: opacity 0.5s ease;
+}
+
+.card-imagem-transformacao {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card:hover .card-imagem-normal {
+    opacity: 0;
+}
+
+.card:hover .card-imagem-transformacao {
+    opacity: 1;
+}
+
+/* BOTAO FAVORITO (CORACAO) */
+.btn-favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    background: rgba(255,255,255,0.9);
+    border: 3px solid #000;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 2em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+
+.btn-favorito:hover {
+    background: rgba(255,255,255,1);
+    transform: scale(1.15);
+}
+
+.btn-favorito.ativo {
+    background: #ff1744;
+    color: white;
+}
+
+/* AREA DE INFORMACOES DO CARD */
+.card-info {
+    padding: 25px 20px;
+    text-align: left;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-info h2 {
+    margin: 0;
+    font-size: 2em;
+    font-family: 'Saiyan Sans', sans-serif;
+    color: #e63900;
+    letter-spacing: 2px;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+    text-align: center;
+}
+
+.card-info .info-linha {
+    margin: 3px 0;
+    color: #555;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.card-info .info-label {
+    font-weight: bold;
+    color: #888;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-info .ki-value {
+    font-weight: bold;
+    color: #cc3300;
+    font-size: 1.1em;
+}
+
+.card-info .transformacoes {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #ddd;
+}
+
+.card-info .transformacoes-item {
+    font-size: 0.85em;
+    margin: 2px 0;
+    color: #666;
+}
+
+.card-info .papel {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid #ddd;
+    font-style: italic;
+    color: #cc6600;
+    font-size: 0.95em;
+    text-align: center;
+}
+
+.card:hover .card-info .transformacoes {
+    border-top-color: #555;
+}
+
+.card:hover .card-info .transformacoes-item {
+    color: #ffcc80;
+}
+
+.card:hover .card-info .papel {
+    border-top-color: #555;
+    color: #ff8800;
+}
+
+/* RODAPE */
+footer {
+    background: linear-gradient(180deg, #1a1a1a, #0d0d0d);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: auto;
+    border-top: 6px solid #ff7e00;
+}
+
+.footer-stats {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-numero {
+    font-size: 4em;
+    font-family: 'Saiyan Sans', sans-serif;
+    color: #ff7e00;
+    text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000,
+         0px  0px  20px rgba(255,126,0,0.7);
+}
+
+.stat-label {
+    font-size: 1.4em;
+    letter-spacing: 4px;
+    color: #ccc;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+/* LINK DO RODAPE */
+footer a {
+    color: #ff7e00;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #ffcc00;
+    text-decoration: underline;
+}
+
+/* POPUP DE COMPARACAO */
+.popup-overlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+}
+
+.popup-overlay.visivel {
+    display: flex;
+}
+
+.popup-conteudo {
+    background: linear-gradient(180deg, #2b1a0a, #1a0a0a);
+    border: 5px solid #ff7e00;
+    border-radius: 25px 25px 0 0;
+    width: 95%;
+    max-width: 1200px;
+    max-height: 60vh;
+    overflow-y: auto;
+    box-shadow: 0 -15px 50px rgba(0,0,0,0.9);
+    padding: 30px;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #ff7e00;
+    padding-bottom: 15px;
+}
+
+.popup-header h2 {
+    font-family: 'Saiyan Sans', sans-serif;
+    color: #ff7e00;
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 3px;
+    text-shadow:
+        -3px -3px 0 #000,
+         3px -3px 0 #000,
+        -3px  3px 0 #000,
+         3px  3px 0 #000;
+}
+
+.btn-fechar {
+    background: none;
+    border: none;
+    color: #ff7e00;
+    font-size: 4em;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.btn-fechar:hover {
+    transform: scale(1.2);
+    color: #ff0000;
+}
+
+.popup-cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.popup-cards .card {
+    width: 240px;
+}
+
+.popup-cards .card-imagem-container {
+    height: 250px;
+}
+
+/* MENSAGEM POPUP VAZIO */
+.popup-vazio {
+    text-align: center;
+    color: #ccc;
+    font-size: 2em;
+    padding: 50px;
+    font-family: 'Saiyan Sans', sans-serif;
+    text-shadow:
+        -2px -2px 0 #000,
+         2px -2px 0 #000,
+        -2px  2px 0 #000,
+         2px  2px 0 #000;
+}
+
+/* RODAPE FINAL */
+footer p {
+    font-size: 1.2em;
+    text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    #cards-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .card-imagem-container {
+        height: 350px;
+    }
+    
+    .barra-niveis {
+        font-size: 1.2em;
+        gap: 8px 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    #cards-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-imagem-container {
+        height: 400px;
+    }
+    
+    .barra-niveis {
+        font-size: 0.9em;
+        gap: 5px 10px;
+    }
+}

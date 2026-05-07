@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dragon Ball - Personagens</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="LOGO.png" alt="Dragon Ball Z Logo" class="logo">
+        <p>Conheça os guerreiros Z mais famosos!</p>
+    </header>
+
+    <div class="barra-niveis">
+        <span>⚡ Humanos fortes: 1.000 – 10.000</span>
+        <span class="separador">|</span>
+        <span>🔥 Guerreiros elite: 10.000 – 1.000.000</span>
+        <span class="separador">|</span>
+        <span>💥 Nível Saiyajin: 1M – 100M</span>
+        <span class="separador">|</span>
+        <span>✨ Nível divino: 100M – 10B</span>
+        <span class="separador">|</span>
+        <span>🌌 Nível cósmico: 10B+</span>
+    </div>
+
+    <button id="btn-comparar" class="btn-comparar-topo" title="Comparar Personagens Favoritos">
+        ⚡ Comparar Personagens
+    </button>
+
+    <main>
+        <div id="indicador-scroll" class="scroll-indicator">
+            <span>Role para baixo</span>
+            <div class="seta">&#x2193;</div>
+        </div>
+        <section id="cards-container">
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-stats" id="footer-stats">
+            <div class="stat-item">
+                <span class="stat-numero" id="total-personagens">0</span>
+                <span class="stat-label">CHARACTERS</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-numero" id="total-transformacoes">0</span>
+                <span class="stat-label">TRANSFORMATIONS</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-numero" id="total-planetas">0</span>
+                <span class="stat-label">PLANETS</span>
+            </div>
+        </div>
+        <p>Projeto criado para fãs de Dragon Ball - <a href="https://github.com/jeanwaiss" target="_blank" title="GitHub de Jean Waiss">Jean Waiss</a></p>
+    </footer>
+
+    <div id="popup-comparacao" class="popup-overlay">
+        <div class="popup-conteudo">
+            <div class="popup-header">
+                <h2>Comparação de Personagens</h2>
+                <button id="fechar-popup" class="btn-fechar">&times;</button>
+            </div>
+            <div id="popup-cards-container" class="popup-cards">
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
